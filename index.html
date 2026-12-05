@@ -331,7 +331,7 @@ $("#ss").oninput=e=>{sens=+e.target.value;$("#sv").textContent=sens.toFixed(2)};
 $("#sdone").onclick=()=>{try{localStorage.setItem("fpsSens",sens)}catch(e){}try{document.exitPointerLock()}catch(e){}fire=false;aiming=false;setMode("lobby");$("#lobby").classList.add("on")};
 $("#tolobby").onclick=()=>{$("#end").classList.remove("on");$("#lobby").classList.add("on");setMode("lobby")};
 // ---------- Supabase (로그인·기록·재화) ----------
-const SB_URL="https://pmrpocmsswjpduwvoifr.supabase.co/rest/v1/",SB_KEY="sb_publishable_XSoIUwkjxItUv_vGPHfMTA_ncKVXFI5";   // ← Supabase Project URL 과 publishable key(sb_publishable_...)를 여기에 넣으세요
+const SB_URL="https://pmrpocmsswjpduwvoifr.supabase.co",SB_KEY="sb_publishable_XSoIUwkjxItUv_vGPHfMTA_ncKVXFI5";   // ← Supabase Project URL 과 publishable key(sb_publishable_...)를 여기에 넣으세요
 let sb=null,me=null,coins=0;
 if(SB_URL&&SB_KEY&&window.supabase)sb=supabase.createClient(SB_URL,SB_KEY);
 const accMsg=m=>$("#accm").textContent=m;
