@@ -333,7 +333,7 @@ $("#sdone").onclick=()=>{try{localStorage.setItem("fpsSens",sens)}catch(e){}try{
 $("#tolobby").onclick=()=>{$("#end").classList.remove("on");$("#lobby").classList.add("on");setMode("lobby")};
 // ---------- Supabase (로그인·기록·재화) ----------
 const SB_URL="https://pmrpocmsswjpduwvoifr.supabase.co",SB_KEY="sb_publishable_XSoIUwkjxItUv_vGPHfMTA_ncKVXFI5";   // ← Supabase Project URL 과 publishable key(sb_publishable_...)를 여기에 넣으세요
-const SIGNED=/type=(signup|email)/.test(location.hash)||/[?&]code=/.test(location.search),LINKERR=/error_description=/.test(location.hash);
+const SIGNED=/type=(signup|email)/.test(location.hash)||/[?&](code|token_hash)=/.test(location.search),LINKERR=/error_description=/.test(location.hash);
 let sb=null,me=null,coins=0;
 if(SB_URL&&SB_KEY&&window.supabase){try{let u=SB_URL.trim();if(!/^https?:\/\//.test(u))u="https://"+u;sb=supabase.createClient(new URL(u).origin,SB_KEY.trim())}catch(e){console.error(e);sb=null;window.sbBad=1}}
 const accMsg=m=>$("#accm").textContent=m;
@@ -385,6 +385,7 @@ $("#mk").onclick=()=>netJoin("host",Math.random().toString(36).slice(2,6).toUppe
 $("#jn").onclick=()=>{const c=$("#rc").value.trim().toUpperCase();if(c.length===4)netJoin("guest",c)};
 $("#nleave").onclick=netLeave;$("#nstart").onclick=netStartHost;
 if(SIGNED||LINKERR){const o=$("#okp");o.style.display="flex";if(LINKERR){$("#oki").textContent="⚠️";$("#okh").textContent="인증 링크가 만료됐어요";$("#okm").textContent="가입을 다시 하거나, 로그인 후 인증 메일을 다시 받아 주세요."}$("#okb").onclick=()=>{o.style.display="none";history.replaceState(null,"",location.pathname)}}
+{const q=new URLSearchParams(location.search),th=q.get("token_hash"),ty=q.get("type")||"signup";if(sb&&th){sb.auth.verifyOtp({token_hash:th,type:ty}).then(({error})=>{if(error){$("#oki").textContent="⚠️";$("#okh").textContent="인증 링크가 만료됐거나 이미 사용됐어요";$("#okm").textContent="이미 인증했다면 로그인해 보세요. 아니면 가입을 다시 해 주세요."}else loadProfile()})}}
 // ---------- 미니맵 ----------
 let mmS=120,mmMin=false;try{mmS=+localStorage.getItem("fpsMM")||120;mmMin=localStorage.getItem("fpsMMmin")==="1"}catch(e){}
 function setMM(v){mmS=cl(Math.round(v),70,300);try{localStorage.setItem("fpsMM",mmS)}catch(e){}$("#mmr").value=mmS}
