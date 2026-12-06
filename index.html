@@ -56,16 +56,18 @@ body.sens #hud{display:block}body.sens #hud>*:not(#cross){display:none}
 #mmw.min .mm,#mmw.min #mmz{display:none}#mmw.min #mmt{position:static;display:block}
 #acc input{user-select:text;-webkit-user-select:text;padding:6px;border-radius:6px;border:1px solid #fff4;background:#0006;color:#fff;width:140px;margin:2px 0}#acc button{padding:6px 10px;font-size:13px}
 #net input{user-select:text;-webkit-user-select:text;padding:6px;border-radius:6px;border:1px solid #fff4;background:#0006;color:#fff;margin:2px 0}#net button{padding:6px 10px;font-size:13px}
+#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 8px 3px #ff2d2d99;display:none}
 </style>
 </head>
 <body>
 <div id="stage"></div>
-<div id="hud"><div id="hp"><i></i></div><div id="en"></div><div id="ammo"></div><div id="cross"></div><div id="hm"></div><div id="kf"></div><div id="dmg"></div><div id="flash"></div><div id="scope"></div><div id="count"></div><div id="mmw"><canvas class="mm"></canvas><button id="mmz" title="크기">⤢</button><button id="mmt" title="최소화(M)">–</button></div></div>
+<div id="hud"><div id="hp"><i></i></div><div id="en"></div><div id="ammo"></div><div id="cross"></div><div id="hm"></div><div id="kf"></div><div id="dmg"></div><div id="flash"></div><div id="scope"></div><div id="count"></div><div id="dot"></div><div id="mmw"><canvas class="mm"></canvas><button id="mmz" title="크기">⤢</button><button id="mmt" title="최소화(M)">–</button></div></div>
 <div id="joy" class="ui" data-k="joy"><i></i></div>
 <button class="ui" data-k="fire">사격</button><button class="ui" data-k="aim">조준</button><button class="ui" data-k="reload">장전</button><button class="ui" data-k="knife">칼</button>
 <div id="cbar"><b id="cn">버튼을 눌러 선택하고 끌어서 옮기세요</b><input type="range" id="sz" min="40" max="220" value="90"><div class="row"><button id="creset">초기화</button><button id="csave" class="on">저장</button></div></div>
 <div id="sbar"><b>조준 감도 <span id="sv">1.0</span>배</b><input type="range" id="ss" min="0.3" max="3" step="0.05"><p class="s">화면을 드래그해서(PC는 클릭 후 마우스 이동) 시점을 돌려 보며 맞춰 보세요.</p><button id="sdone" class="on" style="width:100%">완료</button></div>
 <div id="lobby" class="ov on"><div>
+<button id="seto" style="position:fixed;top:max(10px,env(safe-area-inset-top));right:12px;z-index:5;width:auto;padding:8px 14px;font-size:14px">⚙ 설정</button>
 <h1>🎯 훈련장 FPS</h1>
 <div id="okp" style="display:none;position:fixed;inset:0;z-index:50;background:#0d1117f2;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;overflow-y:auto"><div><div id="oki" style="font-size:64px">🎉</div><h1 id="okh" style="margin:8px 0">가입 성공!</h1><p id="okm" style="color:#9aa3ad;margin:0 0 18px">이메일 인증이 완료됐어요.</p><div id="okg" style="text-align:left;max-width:480px;margin:0 auto 18px;padding:12px 14px;background:#161b22;border:1px solid #30363d;border-radius:10px;font-size:13px;line-height:1.7;color:#d0d7de"><b>🗺 미니맵</b><br>빨간 점 = 지금 내 시야에 보이는 적(나를 쏜 적은 1초간 표시), 초록 점 = 나, 파란 점 = 온라인 동료. 게임 중 [ ] 키(또는 - =)로 크기, M 키로 최소화/복원. 모바일은 미니맵 모서리의 ⤢ / – 버튼을 쓰세요.<br><br><b>🖥 PC 조작</b><br>WASD 이동 · 마우스 시점 · 좌클릭 사격 · 우클릭 조준(누르는 동안) · R 장전 · F 칼 들기/내리기(칼을 들면 좌클릭으로 베기, 이동이 빠름)<br><br><b>📱 모바일 조작</b><br>왼쪽 조이스틱 이동 · 화면 드래그로 시점 · 조준 버튼은 누를 때마다 배율 켜짐/꺼짐(이동속도 감소) · 칼 버튼으로 칼 들기/내리기(칼을 들면 사격 버튼이 베기가 되고 이동이 빠름)<br><br><b>⚙ 설정</b><br>미니맵 크기, 조준 감도, 버튼 위치·크기, 가로 전체화면 전환은 로비 아래쪽 ⚙ 설정에서 바꿀 수 있어요.</div><button id="okb" class="on" style="padding:12px 28px;font-size:16px">게임하러 가기</button></div></div>
 <div id="acc" style="margin:8px 0;padding:8px 10px;border:1px solid #fff3;border-radius:8px;font-size:13px"><div id="acc-in"><input id="em" type="email" placeholder="이메일"> <input id="pw" type="password" placeholder="비밀번호(6자 이상)"> <button id="signin">로그인</button> <button id="signup">가입</button></div><div id="acc-out" style="display:none"><span id="whoami"></span> <button id="signout">로그아웃</button></div><div id="accm" class="s"></div></div>
@@ -77,7 +79,6 @@ body.sens #hud{display:block}body.sens #hud>*:not(#cross){display:none}
 <h2>맵</h2><div class="row" id="ml"></div><p class="s" id="md"></p>
 <h2>적 AI 수 (일반 모드)</h2><div class="row" id="nl"></div>
 <button class="pri" id="start">게임 시작</button>
-<div class="row" style="margin-top:12px"><button id="seto">⚙ 설정<small>미니맵 크기 · 감도 · 버튼 커스텀 · 전체화면</small></button></div>
 </div></div>
 <div id="setp" class="ov"><div><h1>⚙ 설정</h1>
 <h2>미니맵 크기</h2><input type="range" id="mmr" min="70" max="300" step="10" style="width:100%"><p class="s">미니맵: 빨간 점 = 지금 내 시야에 보이는 적(나를 쏜 적은 1초간 표시), 초록 점 = 나, 파란 점 = 온라인 동료. 게임 중 [ ] 키(또는 - =)로 크기, M 키로 최소화/복원. 모바일은 미니맵 모서리의 ⤢ / – 버튼을 쓰세요.</p>
@@ -118,15 +119,18 @@ function tex(a,b,rep){const c=document.createElement("canvas");c.width=c.height=
 const wallM=new THREE.MeshLambertMaterial({map:tex("#8892a0","#5a626d",1)}),crateM=new THREE.MeshLambertMaterial({map:tex("#b8803c","#6e4a1f",1)});
 const glassM=new THREE.MeshLambertMaterial({color:0x88ccff,transparent:true,opacity:.28}),mudM=new THREE.MeshBasicMaterial({color:0x6b4f2a}),padA=new THREE.MeshBasicMaterial({color:0x3fa7ff}),padB=new THREE.MeshBasicMaterial({color:0xff9f3f}),FOGS={d:[35,95,0x8fb2d6],4:[9,42,0x0b1020]};
 const gun=new THREE.Group(),gb=new THREE.Mesh(new THREE.BoxGeometry(.07,.1,.6),new THREE.MeshLambertMaterial({color:0x2b2f36})),gk=new THREE.Mesh(new THREE.BoxGeometry(.025,.02,.4),new THREE.MeshLambertMaterial({color:0xdde3ea}));
-const mf=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xffd54a}));mf.visible=false;gun.add(mf);let mfT=0;gun.position.set(.22,-.2,-.5);cam.add(gun);
+const mf=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xffd54a}));mf.visible=false;gun.add(mf);let mfT=0;const mf2=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),new THREE.MeshBasicMaterial({color:0xffd54a}));mf2.visible=false;mf2.position.set(0,-.02,-.75);cam.add(mf2);gun.position.set(.22,-.2,-.5);cam.add(gun);
 const MT={},mat=c=>MT[c]||(MT[c]=new THREE.MeshLambertMaterial({color:c}));
 const bx=(g,w,h,l,x,y,z,c,rx)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),mat(c));m.position.set(x,y,z);if(rx)m.rotation.x=rx;g.add(m);return m};
 const cy=(g,r,l,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,12),mat(c));m.rotation.x=Math.PI/2;m.position.set(x,y,z);g.add(m);return m};
 const GM={},GP={ar:{},sr:{},sg:{},smg:{}};
-{const g=GM.ar=new THREE.Group();bx(g,.06,.09,.38,0,0,-.1,0x2b2f36);bx(g,.055,.065,.3,0,-.005,-.43,0x3a3f47);cy(g,.012,.3,0,.012,-.72,0x15171a);cy(g,.018,.06,0,.012,-.9,0x0e0f11);GP.ar.mag=bx(g,.035,.15,.07,0,-.12,-.1,0x1f2328,.15);bx(g,.04,.11,.05,0,-.1,.07,0x1f2328,-.3);bx(g,.05,.08,.24,0,-.025,.3,0x2b2f36);bx(g,.022,.04,.1,0,.068,-.04,0x15171a);bx(g,.008,.04,.008,0,.055,-.62,0x15171a);GP.ar.ch=bx(g,.025,.02,.05,.03,.05,.02,0x2b2f36);gun.add(g)}
+const lensM=new THREE.MeshBasicMaterial({color:0x66aaff,transparent:true,opacity:.05,side:THREE.DoubleSide});
+
+function addDot(g,z){bx(g,.04,.018,.08,0,.054,z,0x15171a);bx(g,.007,.056,.06,.028,.09,z,0x15171a);bx(g,.007,.056,.06,-.028,.09,z,0x15171a);bx(g,.063,.007,.06,0,.119,z,0x15171a);const l=new THREE.Mesh(new THREE.PlaneGeometry(.048,.044),lensM);l.position.set(0,.09,z-.03);g.add(l)}
+{const g=GM.ar=new THREE.Group();bx(g,.06,.09,.38,0,0,-.1,0x2b2f36);bx(g,.055,.065,.3,0,-.005,-.43,0x3a3f47);cy(g,.012,.3,0,.012,-.72,0x15171a);cy(g,.018,.06,0,.012,-.9,0x0e0f11);GP.ar.mag=bx(g,.035,.15,.07,0,-.12,-.1,0x1f2328,.15);bx(g,.04,.11,.05,0,-.1,.07,0x1f2328,-.3);bx(g,.05,.08,.24,0,-.025,.3,0x2b2f36);addDot(g,-.1);bx(g,.008,.04,.008,0,.055,-.62,0x15171a);GP.ar.ch=bx(g,.025,.02,.05,.03,.05,.02,0x2b2f36);gun.add(g)}
 {const g=GM.sr=new THREE.Group();bx(g,.055,.085,.36,0,0,-.1,0x3b4232);bx(g,.05,.1,.32,0,-.03,.3,0x3b4232);cy(g,.014,.7,0,.012,-.67,0x15171a);cy(g,.02,.06,0,.012,-1.03,0x0e0f11);cy(g,.027,.3,0,.095,-.1,0x111111);cy(g,.034,.05,0,.095,-.26,0x111111);cy(g,.032,.04,0,.095,.06,0x111111);bx(g,.012,.03,.02,0,.06,-.2,0x15171a);bx(g,.012,.03,.02,0,.06,0,0x15171a);GP.sr.bolt=bx(g,.07,.014,.014,.05,.02,.02,0x9aa3ad);GP.sr.mag=bx(g,.03,.07,.06,0,-.08,-.05,0x1f2328,.1);gun.add(g)}
 {const g=GM.sg=new THREE.Group();bx(g,.06,.09,.3,0,0,-.05,0x2a2d33);cy(g,.02,.6,0,.02,-.55,0x1a1c20);cy(g,.017,.5,0,-.035,-.5,0x2a2d33);GP.sg.pump=bx(g,.065,.055,.17,0,-.03,-.45,0x6b4a2b);bx(g,.05,.09,.3,0,-.025,.25,0x6b4a2b);bx(g,.04,.1,.05,0,-.08,.07,0x6b4a2b,-.25);bx(g,.008,.025,.008,0,.045,-.85,0xdddddd);gun.add(g)}
-{const g=GM.smg=new THREE.Group();bx(g,.055,.09,.3,0,0,-.05,0x2b2f36);cy(g,.022,.2,0,.005,-.3,0x1a1c20);cy(g,.012,.12,0,.005,-.46,0x0e0f11);GP.smg.mag=bx(g,.03,.18,.05,0,-.13,-.03,0x1f2328,.05);bx(g,.04,.1,.05,0,-.09,.08,0x1f2328,-.3);bx(g,.015,.03,.2,0,-.005,.27,0x15171a);bx(g,.03,.04,.06,0,.07,-.08,0x15171a);bx(g,.02,.02,.005,0,.07,-.11,0xff3b30);GP.smg.ch=bx(g,.025,.02,.05,.03,.05,.0,0x2b2f36);gun.add(g)}
+{const g=GM.smg=new THREE.Group();bx(g,.055,.09,.3,0,0,-.05,0x2b2f36);cy(g,.022,.2,0,.005,-.3,0x1a1c20);cy(g,.012,.12,0,.005,-.46,0x0e0f11);GP.smg.mag=bx(g,.03,.18,.05,0,-.13,-.03,0x1f2328,.05);bx(g,.04,.1,.05,0,-.09,.08,0x1f2328,-.3);bx(g,.015,.03,.2,0,-.005,.27,0x15171a);addDot(g,-.08);GP.smg.ch=bx(g,.025,.02,.05,.03,.05,.0,0x2b2f36);gun.add(g)}
 {const g=GM.kn=new THREE.Group();bx(g,.01,.05,.22,0,0,-.2,0xcfd6de);const t=new THREE.Mesh(new THREE.ConeGeometry(.025,.07,4),mat(0xcfd6de));t.rotation.x=-Math.PI/2;t.scale.x=.4;t.position.set(0,0,-.345);g.add(t);bx(g,.014,.07,.012,0,0,-.09,0x555b63);cy(g,.02,.14,0,0,0,0x1b1b1d);cy(g,.024,.02,0,0,.08,0x555b63);g.rotation.set(.1,.2,0);g.position.set(-.02,.02,-.05);gun.add(g)}
 for(const k in GP)for(const p in GP[k])GP[k][p].b=GP[k][p].position.clone();for(const k in GM)GM[k].visible=false;
 
@@ -207,8 +211,8 @@ function anim(w){
  if(!kn&&pdp<.4&&dp>=.4&&dp<1)rsnd("o");if(!kn&&pdp<.75&&dp>=.75&&dp<1)rsnd("c");if(kn&&dp<pdp)snd(SND.kn);pdp=dp;
 }
 function shoot(){
- const w=WP[cfg.w];P.ammo--;P.cd=w.r;kick=1;mf.visible=true;mfT=.05;mf.scale.setScalar(.8+R()*.9);snd(SND[cfg.w]);const scoped=aiming&&w.z>=3;if(scoped){flashFx(.55,"#ffb84d");shake=1;mfT=.15;P.pitch+=.02}if(cfg.w==="sr"){shake=Math.max(shake,.6);aiming=false}
- const o=cam.getWorldPosition(new THREE.Vector3()),mp=cam.localToWorld(new THREE.Vector3(.2,-.17,-.9));
+ const w=WP[cfg.w];P.ammo--;P.cd=w.r;kick=1;if(aiming){mf2.visible=true;mf2.scale.setScalar(.8+R()*.9)}else{mf.visible=true;mf.scale.setScalar(.8+R()*.9)}mfT=.05;snd(SND[cfg.w]);const scoped=aiming&&w.z>=3,wasAim=aiming;if(scoped){flashFx(.55,"#ffb84d");shake=1;mfT=.15;P.pitch+=.02}if(cfg.w==="sr"){shake=Math.max(shake,.6);aiming=false}
+ const o=cam.getWorldPosition(new THREE.Vector3()),mp=wasAim?cam.localToWorld(new THREE.Vector3(0,-.012,-.9)):(mf.updateWorldMatrix(true,false),mf.getWorldPosition(new THREE.Vector3()));
  for(let i=0;i<w.p;i++){
   const f=cam.getWorldDirection(new THREE.Vector3());if(w.s){f.x+=(R()-.5)*w.s*2;f.y+=(R()-.5)*w.s*2;f.z+=(R()-.5)*w.s*2;f.normalize()}
   ray.set(o,f);ray.far=120;const h=ray.intersectObjects(targets(),false)[0];
@@ -219,15 +223,15 @@ function shoot(){
 function reload(){const w=WP[cfg.w];if(mode==="game"&&!kn&&P.rl<=0&&P.ammo<w.mag){P.rl=w.rl;snd({f:3500,d:.06,v:.25,hp:1})}}
 function knife(){if(mode!=="game")return;kn=!kn;aiming=false;fire=false;fireE=0;if(kn)P.rl=0;P.dw=.7;P.cd=Math.max(P.cd,.7);P.kt=Math.max(P.kt,.6);$("[data-k=knife]").classList.toggle("act",kn)}
 function slash(){snd(SND.kn);P.kt=.5;ka=1;
- const f=cam.getWorldDirection(new THREE.Vector3());ray.set(cam.getWorldPosition(new THREE.Vector3()),f);ray.far=2.8;
- const h=ray.intersectObjects(targets(),false)[0];if(h&&h.object.userData.e)hurt(h.object.userData.e,70,false)}
+ const f0=cam.getWorldDirection(new THREE.Vector3()),o0=cam.getWorldPosition(new THREE.Vector3()),hit=new Set(),up=new THREE.Vector3(0,1,0);ray.far=2.8;for(let i=-6;i<=6;i++){const f=f0.clone().applyAxisAngle(up,i*.115);ray.set(o0,f);const h=ray.intersectObjects(targets(),false)[0];if(h&&h.object.userData.e&&!hit.has(h.object.userData.e)){hit.add(h.object.userData.e);hurt(h.object.userData.e,70,false)}}
+ }
 function hurtP(d){if(P.dead)return;P.hp-=d;dmgF=1;if(P.hp<=0&&mode==="game"){P.dead=1;if(!NET.on)endGame(false)}}
 let aimHold=false,shake=0,kn=false,cd3=0,kick=0,ka=0,dmgF=0,fire=false,fireE=0,aiming=false,jx=0,jy=0,t0=0;const keys={};
 function infRes(){let b=0;const k="fpsBest_"+cfg.d;try{b=+localStorage.getItem(k)||0}catch(e){}const nb=P.kills>b;if(nb)try{localStorage.setItem(k,P.kills)}catch(e){}return `처치 ${P.kills}마리 · 생존 ${Math.round((performance.now()-t0)/1000)}초 · 난이도 ${DN[cfg.d]} · ${nb?"🏆 신기록!":"최고 "+b+"마리"}`}
 function endGame(win){if(NET.on){if(NET.role==="host")netSend("end",{w:win?1:0});setTimeout(netLeave,600)}setMode("end");try{document.exitPointerLock()}catch(e){}fire=false;aiming=false;
  $("#et").textContent=cfg.g==="inf"?"♾ 무한 모드 종료":win?"🎉 승리!":"💀 패배";$("#et").style.color=win?"#ffd43b":"var(--bad)";
  $("#es").textContent=cfg.g==="inf"?infRes():`처치 ${P.kills}/${enemies.length} · 남은 체력 ${Math.max(0,Math.round(P.hp))} · 시간 ${Math.round((performance.now()-t0)/1000)}초`;$("#end").classList.add("on");submitRun(win).then(m=>{if(m)$("#es").textContent+=m})}
-function startGame(){applyPerks();ac();DFc=DF[cfg.d];kn=false;$("[data-k=knife]").classList.remove("act");if(touch)landscape();$("#lobby").classList.remove("on");$("#end").classList.remove("on");build();P.dead=0;G.dead=0;NET.t=0;if(NET.on&&NET.role==="guest"){for(const e of enemies)world.remove(e.g);enemies=[];const q=NET.sp,o=[[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]].find(([a,b])=>!blocked(q[0]+a,q[1]+b,.45))||[0,0];P.x=q[0]+o[0];P.z=q[1]+o[1];G.x=q[0];G.z=q[1]}world.add(PM);PM.visible=NET.on;P.mx=P.hp=Math.round(100*(1+.05*L("arm")));const w=WP[cfg.w];P.ammo=w.mag;mf.position.set(0,.012,{ar:-.95,sr:-1.08,sg:-.9,smg:-.54}[cfg.w]);for(const k in GM)GM[k].visible=k===cfg.w;gun.visible=true;gun.position.set(.22,-.2,-.5);gun.rotation.set(0,0,0);kick=0;ka=0;mf.visible=false;mfT=0;dmgF=0;$("#dmg").style.opacity=0;$("#scope").style.display="none";cam.fov=75;cam.updateProjectionMatrix();aiming=false;fire=false;fireE=0;cd3=3;for(const e of enemies){e.g.position.set(e.x,0,e.z);e.g.rotation.y=Math.atan2(-(P.x-e.x),-(P.z-e.z))}$("#hp i").style.width="100%";$("#en").textContent=`적 ${enemies.length}명 남음`;$("#ammo").innerHTML=`${w.n}<br>${w.mag} / ${w.mag}`;$("#count").textContent="3";t0=performance.now();setMode("game");last=performance.now()}
+function startGame(){applyPerks();ac();DFc=DF[cfg.d];kn=false;$("[data-k=knife]").classList.remove("act");if(touch)landscape();$("#lobby").classList.remove("on");$("#end").classList.remove("on");build();P.dead=0;G.dead=0;NET.t=0;if(NET.on&&NET.role==="guest"){for(const e of enemies)world.remove(e.g);enemies=[];const q=NET.sp,o=[[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]].find(([a,b])=>!blocked(q[0]+a,q[1]+b,.45))||[0,0];P.x=q[0]+o[0];P.z=q[1]+o[1];G.x=q[0];G.z=q[1]}world.add(PM);PM.visible=NET.on;P.mx=P.hp=Math.round(100*(1+.05*L("arm")));const w=WP[cfg.w];P.ammo=w.mag;mf.position.set(0,.012,{ar:-.95,sr:-1.08,sg:-.9,smg:-.54}[cfg.w]);for(const k in GM)GM[k].visible=k===cfg.w;gun.visible=true;gun.position.set(.22,-.2,-.5);gun.rotation.set(0,0,0);kick=0;ka=0;mf.visible=false;mf2.visible=false;mfT=0;$("#dot").style.display="none";$("#cross").style.opacity=1;dmgF=0;$("#dmg").style.opacity=0;$("#scope").style.display="none";cam.fov=75;cam.updateProjectionMatrix();aiming=false;fire=false;fireE=0;cd3=3;for(const e of enemies){e.g.position.set(e.x,0,e.z);e.g.rotation.y=Math.atan2(-(P.x-e.x),-(P.z-e.z))}$("#hp i").style.width="100%";$("#en").textContent=`적 ${enemies.length}명 남음`;$("#ammo").innerHTML=`${w.n}<br>${w.mag} / ${w.mag}`;$("#count").textContent="3";t0=performance.now();setMode("game");last=performance.now()}
 // ---------- 루프 ----------
 let last=0;
 function updP(dt){
@@ -237,14 +241,14 @@ function updP(dt){
  cam.position.set(P.x,1.6,P.z);cam.rotation.set(P.pitch,P.yaw,0);
  if(P.rl>0||(cfg.w==="sr"&&P.cd>0)||P.dw>0||kn)aiming=false;else if(aimHold)aiming=true;
  if(shake>0){cam.rotation.x+=(R()-.5)*shake*.03;cam.rotation.y+=(R()-.5)*shake*.03;shake=Math.max(0,shake-dt*4)}const tf=75/(aiming?w.z:1);cam.fov+=(tf-cam.fov)*Math.min(1,dt*12);cam.updateProjectionMatrix();
- const sc=aiming&&w.z>=3&&Math.abs(cam.fov-tf)<3;$("#scope").style.display=sc?"block":"none";gun.visible=!sc;
+ const sc=aiming&&w.z>=3&&Math.abs(cam.fov-tf)<3;$("#scope").style.display=sc?"block":"none";gun.visible=!sc;const dsh=aiming&&(cfg.w==="ar"||cfg.w==="smg")&&Math.abs(cam.fov-tf)<8;$("#dot").style.display=dsh?"block":"none";$("#cross").style.opacity=(dsh||sc)?0:1;
  if(cd3>0){cd3-=dt;gun.position.set(.22,-.2,-.5);gun.rotation.set(0,0,0);P.dw=Math.max(0,P.dw-dt);anim(w);const g=$("#count");if(cd3>0)g.innerHTML=Math.ceil(cd3)+'<small style="display:block;font-size:16px;font-weight:600;margin-top:8px">주위를 둘러보세요</small>';else{g.textContent="시작!";t0=performance.now();fireE=0;setTimeout(()=>{if(cd3<=0)g.textContent=""},700)}return}
  P.cd-=dt;P.kt-=dt;fireE-=dt;P.dw=Math.max(0,(P.dw||0)-dt);if(!kn&&P.ammo<=0&&P.rl<=0&&P.cd<=0&&P.dw<=0)reload();
  if(kn){if(P.kt<=0&&(fire||fireE>0)){slash();fireE=0}}else if(P.rl>0){P.rl-=dt;if(P.rl<=0){P.ammo=w.mag;snd({f:3500,d:.06,v:.25,hp:1})}}
  else if(P.cd<=0&&((fire&&w.a)||fireE>0)){if(P.ammo<=0)reload();else{shoot();fireE=0}}
- kick=Math.max(0,kick-dt*8);if(mfT>0){mfT-=dt;if(mfT<=0)mf.visible=false}ka=Math.max(0,ka-dt*2);
- gun.position.set(aiming?.0:.22,aiming?-.14:-.2,-.5+kick*.07);gun.rotation.x=kick*.06;
- for(const k in GM)GM[k].visible=kn?k==="kn":k===cfg.w;anim(w);if(ka>0){gun.rotation.x=-Math.sin((1-ka)*Math.PI)*.9;gun.position.x=.15+(1-ka)*-.2}
+ kick=Math.max(0,kick-dt*8);if(mfT>0){mfT-=dt;if(mfT<=0){mf.visible=false;mf2.visible=false}}ka=Math.max(0,ka-dt*2);
+ gun.position.set(aiming?.0:.22,aiming?(cfg.w==="ar"||cfg.w==="smg"?-.09:-.14):-.2,-.5+kick*.07);gun.rotation.set(0,0,0);gun.rotation.x=kick*.06;
+ for(const k in GM)GM[k].visible=kn?k==="kn":k===cfg.w;anim(w);if(ka>0){const p=1-ka,rx=aiming?0:.22;let y,r,x,d=0,q=1;if(p<.5){const s=p/.5;y=-.9+s*1.8;r=1.2*Math.min(1,s*5);x=.3-s*.5;d=.12*Math.sin(s*Math.PI)}else{const s=(p-.5)/.5,e=s*s*(3-2*s);y=.9*(1-e);r=1.2*(1-e);x=-.2+(rx+.2)*e;q=1-e}gun.rotation.y=y;gun.rotation.z=r;gun.rotation.x=-.1*q;gun.position.x=x;gun.position.z=-.5-d}
 }
 function update(dt){
  const w=WP[cfg.w];
@@ -293,7 +297,7 @@ document.addEventListener("contextmenu",e=>e.preventDefault());
 let lookId=null,lx=0,ly=0;const st=$("#stage");
 function look(dx,dy,m){const k=m*sens*cam.fov/75;P.yaw-=dx*k;P.pitch=cl(P.pitch-dy*k,-1.45,1.45)}
 st.addEventListener("pointerdown",e=>{if(mode!=="game"&&mode!=="sens")return;
- if(e.pointerType==="mouse"){if(document.pointerLockElement!==ren.domElement){try{ren.domElement.requestPointerLock()}catch(x){}return}if(e.button===0){fire=true;fireE=.25}if(e.button===2){aimHold=true;aiming=!kn}}
+ if(e.pointerType==="mouse"){if(document.pointerLockElement!==ren.domElement){try{ren.domElement.requestPointerLock()}catch(x){}return}}
  else if(lookId===null){lookId=e.pointerId;lx=e.clientX;ly=e.clientY;st.setPointerCapture(e.pointerId)}});
 st.addEventListener("pointermove",e=>{if(mode!=="game"&&mode!=="sens")return;
  if(e.pointerType==="mouse"){if(document.pointerLockElement)look(e.movementX,e.movementY,.0022)}
@@ -390,6 +394,8 @@ $("#jn").onclick=()=>{const c=$("#rc").value.trim().toUpperCase();if(c.length===
 $("#nleave").onclick=netLeave;$("#nstart").onclick=netStartHost;
 if(SIGNED||LINKERR){const o=$("#okp");o.style.display="flex";if(LINKERR){$("#okg").style.display="none";$("#oki").textContent="⚠️";$("#okh").textContent="인증 링크가 만료됐어요";$("#okm").textContent="가입을 다시 하거나, 로그인 후 인증 메일을 다시 받아 주세요."}$("#okb").onclick=()=>{o.style.display="none";history.replaceState(null,"",location.pathname)}}
 {const q=new URLSearchParams(location.search),th=q.get("token_hash"),ty=q.get("type")||"signup";if(sb&&th){sb.auth.verifyOtp({token_hash:th,type:ty}).then(({error})=>{if(error){$("#okg").style.display="none";$("#oki").textContent="⚠️";$("#okh").textContent="인증 링크가 만료됐거나 이미 사용됐어요";$("#okm").textContent="이미 인증했다면 로그인해 보세요. 아니면 가입을 다시 해 주세요."}else loadProfile()})}}
+document.addEventListener("mousedown",e=>{if(mode!=="game"||document.pointerLockElement!==ren.domElement)return;if(e.button===0){fire=true;fireE=.25}if(e.button===2){aimHold=true;aiming=!kn}});
+document.addEventListener("mouseup",e=>{if(e.button===0)fire=false;if(e.button===2){aimHold=false;aiming=false}});
 // ---------- 설정 팝업 ----------
 const openSet=()=>$("#setp").classList.add("on"),closeSet=()=>$("#setp").classList.remove("on");
 $("#seto").onclick=openSet;$("#setx").onclick=closeSet;
