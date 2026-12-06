@@ -347,7 +347,7 @@ function applyPerks(){for(const k in WP){if(!(k in WP0))WP0[k]=WP[k].mag;WP[k].m
 if(!sb){accMsg(window.sbBad?"SB_URL 값이 올바르지 않아요 — https://프로젝트ID.supabase.co 형태로 넣어 주세요":"서버 미설정 — 파일의 SB_URL / SB_KEY를 채우면 로그인·기록 저장이 켜져요 (없어도 게임은 그대로 가능)");accUI()}
 else{sb.auth.onAuthStateChange((_e,s)=>{me=s?s.user:null;accUI();loadProfile()});sb.auth.getSession().then(({data})=>{me=data.session?data.session.user:null;accUI();loadProfile()})}
 $("#signin").onclick=async()=>{if(!sb)return;const{error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});accMsg(error?"로그인 실패: "+error.message:"")};
-$("#signup").onclick=async()=>{if(!sb)return;const{error}=await sb.auth.signUp({email:$("#em").value.trim(),password:$("#pw").value});accMsg(error?"가입 실패: "+error.message:"가입 완료! 이메일을 확인한 뒤 로그인하세요")};
+$("#signup").onclick=async()=>{if(!sb)return;const{error}=await sb.auth.signUp({email:$("#em").value.trim(),password:$("#pw").value,options:{emailRedirectTo:location.origin+location.pathname}});accMsg(error?"가입 실패: "+error.message:"가입 완료! 이메일 인증이 켜져 있다면 메일을 확인한 뒤 로그인하세요")};
 $("#signout").onclick=()=>{if(sb)sb.auth.signOut()};
 async function submitRun(win){if(!sb||!me)return"";const{data,error}=await sb.rpc("submit_run",{p_mode:cfg.g,p_kills:P.kills,p_win:!!win,p_seconds:Math.round((performance.now()-t0)/1000)});if(error)return" · 기록 저장 실패("+error.message+")";coins=data.coins;accUI();return` · 🪙 +${data.reward} (보유 ${coins})`}
 // ---------- 온라인 협동 (Supabase Realtime) ----------
